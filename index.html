@@ -37,7 +37,7 @@
           <p class="lead" data-i18n="hero.lead">MeoArch 是一个公开开发的项目：从系统、应用商店、AI 助手到设计系统，目标是让 Linux 更容易理解，同时不拿走它的自由。</p>
           <div class="actions"><a class="button primary" href="#products" data-i18n="hero.cta1">浏览产品</a><a class="button secondary" href="#install" data-i18n="hero.cta2">怎么安装</a></div>
         </div>
-        <figure class="hero-shot"><img src="assets/img/os-lock.webp" alt="MeoArch lock screen" width="1280" height="720" fetchpriority="high"><figcaption data-i18n="hero.caption">开发版系统截图</figcaption></figure>
+        <figure class="hero-shot"><img src="assets/img/meo-desktop.jpg" alt="MeoArch desktop showing Dolphin, Meo Settings, Konsole, top bar, and Shelf" width="1280" height="720" fetchpriority="high"><figcaption data-i18n="hero.caption">开发版系统截图</figcaption></figure>
       </div>
     </section>
 
@@ -61,8 +61,18 @@
             <span class="badge" data-i18n="badge.preview">开发预览</span>
             <h3>Meo AI</h3>
             <p data-i18n="p.ai">MeoArch 的助手：日常对话、本地或远程的代理工作，以及受控的系统操作；桌面和网页保持同一种体验。</p>
-            <div class="actions"><a class="button primary" href="/ai/" data-i18n="l.detail">查看详情</a><a class="button secondary" href="https://chat.meoarch.org/" target="_blank" rel="noreferrer" data-i18n="l.open">直接进入 ↗</a></div>
             <code class="install">sudo pacman -Syu meo-ai <small data-i18n="repo.need">（需要 Meo 软件源）</small></code>
+            <div class="actions"><a class="button primary" href="/ai/" data-i18n="l.detail">查看详情</a><a class="button secondary" href="https://chat.meoarch.org/" target="_blank" rel="noreferrer" data-i18n="l.open">直接进入 ↗</a></div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="art" aria-hidden="true"><img src="assets/icons/Logo.svg" alt="" width="96" height="96"></div>
+          <div class="card-body">
+            <span class="badge test" data-i18n="badge.live">已上线</span>
+            <h3>Meo Account</h3>
+            <p data-i18n="p.account">MeoArch 统一账号与安全中心：管理会话、设备配对、同步设置，以及你自己的模型服务商密钥。</p>
+            <div class="actions"><a class="button primary" href="https://account.meoarch.org/" target="_blank" rel="noreferrer" data-i18n="l.open">直接进入 ↗</a><a class="button secondary" href="/docs/guide/account-api.html" data-i18n="l.docs">文档</a></div>
           </div>
         </article>
 
@@ -82,8 +92,8 @@
             <span class="badge" data-i18n="badge.preview">开发预览</span>
             <h3>OmniStore</h3>
             <p data-i18n="p.store">应用商店：发现软件来源，管理软件的安装与更新；原生 Qt/QML + MeoUI 客户端，Python 后端。</p>
-            <div class="actions"><a class="button primary" href="/omnistore/" data-i18n="l.detail">查看详情</a><a class="button secondary" href="https://github.com/QwQdoge/OmniStore" target="_blank" rel="noreferrer" data-i18n="l.open">直接进入 ↗</a></div>
             <code class="install">yay -Syu omnistore-bin</code>
+            <div class="actions"><a class="button primary" href="/omnistore/" data-i18n="l.detail">查看详情</a><a class="button secondary" href="https://github.com/QwQdoge/OmniStore" target="_blank" rel="noreferrer" data-i18n="l.open">直接进入 ↗</a></div>
           </div>
         </article>
 
@@ -93,8 +103,8 @@
             <span class="badge" data-i18n="badge.beta">Beta</span>
             <h3>Meo Settings</h3>
             <p data-i18n="p.settings">日常系统设置：基于 MeoUI，使用 KDE 和 Linux 已验证的系统组件，不取代 NetworkManager、BlueZ、PipeWire 等。</p>
-            <div class="actions"><a class="button primary" href="/meo-settings/" data-i18n="l.detail">查看详情</a><a class="button secondary" href="https://github.com/QwQdoge/MeoSettings" target="_blank" rel="noreferrer" data-i18n="l.open">直接进入 ↗</a></div>
             <code class="install">yay -Syu meo-settings</code>
+            <div class="actions"><a class="button primary" href="/meo-settings/" data-i18n="l.detail">查看详情</a><a class="button secondary" href="https://github.com/QwQdoge/MeoSettings" target="_blank" rel="noreferrer" data-i18n="l.open">直接进入 ↗</a></div>
           </div>
         </article>
 
@@ -104,8 +114,8 @@
             <span class="badge" data-i18n="badge.beta">Beta</span>
             <h3>MeoUI</h3>
             <p data-i18n="p.ui">MeoArch 共用的 Qt Quick / QML Material Design 3 设计系统：主题、组件和模式，让各个应用保持一致。MIT 许可。</p>
-            <div class="actions"><a class="button primary" href="/meoui/" data-i18n="l.detail">查看详情</a><a class="button secondary" href="https://github.com/QwQdoge/MeoUI" target="_blank" rel="noreferrer" data-i18n="l.open">直接进入 ↗</a></div>
             <code class="install">yay -Syu meoui-qml</code>
+            <div class="actions"><a class="button primary" href="/meoui/" data-i18n="l.detail">查看详情</a><a class="button secondary" href="https://github.com/QwQdoge/MeoUI" target="_blank" rel="noreferrer" data-i18n="l.open">直接进入 ↗</a></div>
           </div>
         </article>
 
@@ -115,18 +125,19 @@
             <span class="badge" data-i18n="badge.beta">Beta</span>
             <h3>Meo Login</h3>
             <p data-i18n="p.login">MeoArch 的登录与显示管理器：在 KDE Plasma Login Manager 6.8 之上只改外观，认证和会话逻辑保持上游。</p>
-            <div class="actions"><a class="button primary" href="/meo-login/" data-i18n="l.detail">查看详情</a><a class="button secondary" href="https://github.com/QwQdoge/meo-login-manager" target="_blank" rel="noreferrer" data-i18n="l.open">直接进入 ↗</a></div>
             <code class="install">yay -Syu meo-plasma-login-manager</code>
+            <div class="actions"><a class="button primary" href="/meo-login/" data-i18n="l.detail">查看详情</a><a class="button secondary" href="https://github.com/QwQdoge/meo-login-manager" target="_blank" rel="noreferrer" data-i18n="l.open">直接进入 ↗</a></div>
           </div>
         </article>
-        <article class="card wide">
+
+        <article class="card">
           <img src="assets/img/os-lock.webp" alt="MeoArch lock screen from MeoKDE" loading="lazy" width="1280" height="720">
           <div class="card-body">
             <span class="badge" data-i18n="badge.stable">Stable 通道</span>
             <h3>MeoKDE</h3>
             <p data-i18n="p.kde">MeoArch 的 KDE Plasma 6 原生集成：Shell、Plasmoid、主题、默认配置和 KDE/Qt 桥接，打包为 meo-desktop。</p>
-            <div class="actions"><a class="button primary" href="/meokde/" data-i18n="l.detail">查看详情</a><a class="button secondary" href="https://github.com/QwQdoge/meo-kde" target="_blank" rel="noreferrer" data-i18n="l.open">直接进入 ↗</a></div>
             <code class="install">yay -Syu meo-desktop</code>
+            <div class="actions"><a class="button primary" href="/meokde/" data-i18n="l.detail">查看详情</a><a class="button secondary" href="https://github.com/QwQdoge/meo-kde" target="_blank" rel="noreferrer" data-i18n="l.open">直接进入 ↗</a></div>
           </div>
         </article>
 
@@ -145,7 +156,7 @@
     <section id="install" class="section install-section"><div class="wrap">
       <div class="heading"><p class="eyebrow" data-i18n="install.eyebrow">安装</p><h2 data-i18n="install.title">三种方式。</h2><p data-i18n="install.lead">MeoArch 仍在开发中，请先在虚拟机或备用设备上试用，并备份重要数据。</p></div>
       <div class="install-grid">
-        <article class="install-card"><h3 data-i18n="i.iso.t">下载 ISO</h3><p data-i18n="i.iso.p">新装一台机器或虚拟机。目前只有测试版（2026-10-25 构建）。</p><a class="button primary" href="https://sourceforge.net/projects/meoarch/files/meoarch-os-2026.10.25-070252-x86_64.iso/download" target="_blank" rel="noreferrer" data-i18n="i.iso.b">从 SourceForge 下载</a> <a class="button" href="https://iso.meoarch.org/meoarch-os-2026.10.25-070252-x86_64.iso" target="_blank" rel="noreferrer" data-i18n="i.iso.m">Cloudflare 备用下载</a><p class="note">SHA-256<code>ca2a6c4e457407aed4f7338fe904d8dc186c290300523466fc070a079ec8face</code></p></article>
+        <article class="install-card"><h3 data-i18n="i.iso.t">下载 ISO</h3><p data-i18n="i.iso.p">新装一台机器或虚拟机。目前只有测试版（2026-10-25 构建）。</p><div class="actions"><a class="button primary" href="https://sourceforge.net/projects/meoarch/files/meoarch-os-2026.10.25-070252-x86_64.iso/download" target="_blank" rel="noreferrer" data-i18n="i.iso.b">从 SourceForge 下载</a><a class="button secondary" href="https://iso.meoarch.org/meoarch-os-2026.10.25-070252-x86_64.iso" target="_blank" rel="noreferrer" data-i18n="i.iso.m">Cloudflare 备用下载</a></div><p class="note">SHA-256<code>ca2a6c4e457407aed4f7338fe904d8dc186c290300523466fc070a079ec8face</code></p></article>
         <article class="install-card"><h3 data-i18n="i.pac.t">Meo 软件源（安装全部）</h3><p data-i18n="i.pac.p">已有 Arch？一条命令配置已签名的 Meo 软件源并安装 Meo 桌面。</p><pre><code>curl -fsSL https://raw.githubusercontent.com/QwQdoge/MeoArch-os-workspace/main/scripts/install.sh | bash -s -- --full</code></pre><p class="note" data-i18n="i.pac.n">加 --beta 使用 Beta 通道。运行前请先阅读脚本。之后单个应用用 pacman -S 安装。</p></article>
         <article class="install-card"><h3 data-i18n="i.yay.t">yay（单独安装）</h3><p data-i18n="i.yay.p">只想装其中某一个软件？用 yay 从 AUR 单独安装，不需要配置软件源。</p><pre><code>yay -Syu meo-desktop
 yay -Syu meo-settings
@@ -157,11 +168,22 @@ yay -Syu omnistore-bin</code></pre><p class="note" data-i18n="i.yay.n">另有 me
       <div class="heading"><p class="eyebrow" data-i18n="ws.eyebrow">更多项目</p><h2 data-i18n="ws.title">工作坊里的其他东西。</h2><p data-i18n="ws.lead">除了 MeoArch 本身，还有一些公开的小项目。</p></div>
       <div class="mini-grid">
         <div class="mini"><h3>KDE Plasma 6 Widgets</h3><p data-i18n="ws.widgets">一组自制的 KDE Plasma 6 小部件：时钟、系统监视器、媒体工具等。GPL-3.0。</p><div class="actions"><a class="button primary" href="/kde-widgets/" data-i18n="l.detail">查看详情</a><a class="button secondary" href="https://github.com/QwQdoge/kde-plasma6-widgets" target="_blank" rel="noreferrer" data-i18n="l.open">直接进入 ↗</a></div></div>
+        <div class="mini"><h3>Meo CLI</h3><p data-i18n="ws.cli">命令行助手与工作区工具：用于查看状态、软件源检查与日常开发辅助。</p><div class="actions"><a class="button primary" href="/meo-cli/" data-i18n="l.detail">查看详情</a><a class="button secondary" href="/docs/guide/meo-cli.html" data-i18n="l.docs">文档</a></div></div>
+        <div class="mini"><h3 data-i18n="ws.docsTitle">文档与服务状态</h3><p data-i18n="ws.docs">查看全部产品指南、MeoUI 设计规范、Agent llms.txt 入口以及在线服务状态。</p><div class="actions"><a class="button primary" href="/docs/" data-i18n="l.docs">文档</a><a class="button secondary" href="/health" data-i18n="l.health">服务状态</a></div></div>
       </div>
     </div></section>
 
     <section id="about" class="section about-section"><div class="wrap about-grid">
-      <div><p class="eyebrow" data-i18n="about.eyebrow">关于</p><h2 data-i18n="about.title">为什么叫 MeoArch。</h2></div>
+      <div>
+        <p class="eyebrow" data-i18n="about.eyebrow">关于</p>
+        <h2 data-i18n="about.title">为什么叫 MeoArch。</h2>
+        <div class="about-links">
+          <a href="/docs/" data-i18n="nav.docs">文档</a>
+          <a href="/health" data-i18n="l.health">服务状态</a>
+          <a href="/docs/guide/legal.html" data-i18n="nav.legal">法律与隐私</a>
+          <a href="https://github.com/QwQdoge" target="_blank" rel="noreferrer">GitHub ↗</a>
+        </div>
+      </div>
       <div class="about-text">
         <p data-i18n="about.p1"><b>MEO = Modern · Expressive · Open。</b>交互和呈现要现代，动效和视觉语言要有表现力，Linux 的基础和用户的控制权要保持开放。</p>
         <p data-i18n="about.p2"><b>为什么是 Arch？</b>因为自由和新：滚动更新让软件保持较新，也不替你做决定。MeoArch 在这份自由之上，加一层更容易理解、更容易恢复的操作界面。</p>
