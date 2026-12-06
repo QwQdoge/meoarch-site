@@ -1,13 +1,13 @@
 const toggle=document.querySelector('[data-menu-toggle]'),nav=document.querySelector('[data-nav]'),langSelect=document.getElementById('lang-select');
 const zh={
-  'l.detail':'查看详情','l.open':'直接进入 ↗','badge.testing':'测试中','p.vrc':'仿照 VRCX 做的 VRChat 云端回忆录：24 小时自动记录好友动态和世界足迹，有回忆录和“那年今日”。','d.back':'← 返回项目列表',
+  'l.detail':'查看详情','l.open':'直接进入 ↗','badge.testing':'测试中','p.vrc':'仿照 VRCX 做的 VRChat 云端回忆录：24 小时自动记录好友动态和世界足迹，有回忆录和“那年今日”。','d.back':'← 返回项目列表','d.docs':'查看文档',
   'badge.stable':'Stable 通道','p.kde':'MeoArch 的 KDE Plasma 6 原生集成：Shell、Plasmoid、主题、默认配置和 KDE/Qt 桥接，打包为 meo-desktop。','p.repo':'已签名的 pacman 软件源和发布流程：配方、发布清单、校验工具，分 Stable 和 Beta 两个通道。',
   'ui.skip':'跳到主要内容','ui.menu':'打开菜单','ui.lang':'语言 / Language',
   'nav.products':'产品','nav.install':'安装','nav.workshop':'更多项目','nav.about':'关于','nav.docs':'文档','nav.legal':'法律与隐私',
-  'docs.eyebrow':'文档','docs.title':'规范与文档。','docs.lead':'MeoUI 设计规范的公开副本：窗口与工具栏、应用设置放哪、怎么分类、关于页、开源许可，以及组件、颜色、页面层级等全部规则。内容由 MeoUI 仓库的 docs/ 生成，正文为英文。',
-  'docs.human.t':'给人看','docs.human.p':'按主题阅读下面的文档。每页顶部都链接到 MeoUI 仓库中的原文件，规范改动在那里进行。',
+  'docs.eyebrow':'文档','docs.title':'规范与文档。','docs.lead':'MeoArch 全系列产品指南、安装与账户 API 文档，以及 MeoUI Qt Quick / QML 设计规范。',
+  'docs.human.t':'给人看','docs.human.p':'按主题阅读下面的使用指南与设计规范。每页顶部都链接到对应仓库的原文件。',
   'docs.agent.t':'给 AI Agent','docs.agent.p':'Agent 请读取 llms.txt 和每页的 Markdown 版本。“Rules for Coding Agents”把同样的规则写成决策表和检查清单，便于直接执行。',
-  'docs.toc':'本页','docs.markdown':'Markdown 版本','docs.source':'本页由 MeoUI 规范生成，改规范请改原文件：','docs.agentpage':'面向 AI Agent 的版本，内容与其他页面一致。原文件：',
+  'docs.toc':'本页','docs.markdown':'Markdown 版本','docs.source':'本页由 MeoUI 规范生成，改规范请改原文件：','docs.guideSource':'本页来源：','docs.agentpage':'面向 AI Agent 的版本，内容与其他页面一致。原文件：',
   'hero.title':'一个 Arch 桌面，<br><em>和围绕它的一切。</em>',
   'hero.lead':'MeoArch 是一个公开开发的项目：从系统、应用商店、AI 助手到设计系统，目标是让 Linux 更容易理解，同时不拿走它的自由。',
   'hero.cta1':'浏览产品','hero.cta2':'怎么安装','hero.caption':'开发版系统截图',
@@ -23,7 +23,7 @@ const zh={
   'install.eyebrow':'安装','install.title':'三种方式。','install.lead':'MeoArch 仍在开发中，请先在虚拟机或备用设备上试用，并备份重要数据。',
   'i.iso.t':'下载 ISO','i.iso.p':'新装一台机器或虚拟机。目前只有测试版（2026-10-25 构建）。','i.iso.b':'从 SourceForge 下载',
   'i.pac.t':'Meo 软件源（安装全部）','i.pac.p':'想要完整的 MeoArch 桌面和全部软件？配置已签名的 Meo 软件源，之后用 pacman 统一安装和更新。','i.pac.n':'加 --beta 使用 Beta 通道。运行前请先阅读脚本。',
-  'i.yay.p':'只想装其中某一个软件？用 yay 从 AUR 单独安装，不需要配置软件源。','i.yay.n':'另有 meoui-qml、meo-plasma-login-manager 等。meo-plasma-login-manager 会替换 plasma-login-manager，安装前请确认。Meo AI 目前只在 Meo 软件源中。',
+  'i.yay.p':'只想装其中某一个软件？用 yay 从 AUR 单独安装，不需要配置软件源。','i.yay.n':'另有 meoui-qml、meo-ai（或测试版 meo-ai-beta）、meo-plasma-login-manager 等。meo-plasma-login-manager 会替换 plasma-login-manager，安装前请确认。',
   'ws.eyebrow':'更多项目','ws.title':'工作坊里的其他东西。','ws.lead':'除了 MeoArch 本身，还有一些公开的小项目；学校作业和个人小实验会陆续整理放进来。',
   'ws.widgets':'一组自制的 KDE Plasma 6 小部件：时钟、系统监视器、媒体工具等。GPL-3.0。',
   'about.eyebrow':'关于','about.title':'为什么叫 MeoArch。',
@@ -35,14 +35,14 @@ const zh={
   'repo.need':'（需要 Meo 软件源）'
 };
 const en={
-  'l.detail':'Details','l.open':'Open ↗','badge.testing':'Testing','p.vrc':'A cloud memory book for VRChat, modelled on VRCX: it logs friends and your travels 24/7, with a memory book and “on this day” flashbacks.','d.back':'← Back to projects',
+  'l.detail':'Details','l.open':'Open ↗','badge.testing':'Testing','p.vrc':'A cloud memory book for VRChat, modelled on VRCX: it logs friends and your travels 24/7, with a memory book and “on this day” flashbacks.','d.back':'← Back to projects','d.docs':'Read docs',
   'badge.stable':'Stable channel','p.kde':'MeoArch’s native KDE Plasma 6 integration: shell, plasmoids, themes, default configuration and KDE/Qt bridges, packaged as meo-desktop.','p.repo':'The signed pacman repository and release flow: recipes, release manifests and validation tooling, in a Stable and a Beta channel.',
   'ui.skip':'Skip to main content','ui.menu':'Open menu','ui.lang':'Language',
   'nav.products':'Products','nav.install':'Install','nav.workshop':'More projects','nav.about':'About','nav.docs':'Docs','nav.legal':'Legal & Privacy',
-  'docs.eyebrow':'Docs','docs.title':'Specifications and docs.','docs.lead':'The published copy of the MeoUI design specification: window and toolbar, where app settings live and how they are grouped, About, open-source licenses, and every rule for components, color and page hierarchy. Generated from docs/ in the MeoUI repository.',
-  'docs.human.t':'For people','docs.human.p':'Read the documents below by topic. Each page links to its source file in the MeoUI repository, which is where the rules are changed.',
+  'docs.eyebrow':'Docs','docs.title':'Specifications and docs.','docs.lead':'MeoArch product guides, install and account API references, and the MeoUI Qt Quick / QML design specification.',
+  'docs.human.t':'For people','docs.human.p':'Read the guides and design specifications below by topic. Each page links to its source file in the owning repository.',
   'docs.agent.t':'For AI agents','docs.agent.p':'Agents should read llms.txt and the Markdown version of each page. “Rules for Coding Agents” states the same rules as decision tables and checklists.',
-  'docs.toc':'On this page','docs.markdown':'Markdown version','docs.source':'Generated from the MeoUI specification; change the rules in the source file:','docs.agentpage':'The agent-oriented version; it says the same as the other pages. Source:',
+  'docs.toc':'On this page','docs.markdown':'Markdown version','docs.source':'Generated from the MeoUI specification; change the rules in the source file:','docs.guideSource':'Source file:','docs.agentpage':'The agent-oriented version; it says the same as the other pages. Source:',
   'hero.title':'An Arch desktop,<br><em>and everything around it.</em>',
   'hero.lead':'MeoArch is an open project: from the system to the app store, the AI assistant and the design system. The goal is to make Linux easier to understand without taking its freedom away.',
   'hero.cta1':'Browse products','hero.cta2':'How to install','hero.caption':'Screenshot of a development build',
@@ -58,7 +58,7 @@ const en={
   'install.eyebrow':'Install','install.title':'Three ways.','install.lead':'MeoArch is still in development; please try it in a virtual machine or on a spare device and back up important data.',
   'i.iso.t':'Download the ISO','i.iso.p':'For a new machine or virtual machine. Only a test build (built 2026-10-25) is available for now.','i.iso.b':'Download from SourceForge',
   'i.pac.t':'Meo repository (install everything)','i.pac.p':'Want the complete MeoArch desktop and all of its software? Set up the signed Meo repository, then install and update everything with pacman.','i.pac.n':'Add --beta for the Beta channel. Read the script before you run it.',
-  'i.yay.p':'Only want one piece of software? Install it on its own from the AUR with yay, no repository setup needed.','i.yay.n':'Also available: meoui-qml, meo-plasma-login-manager and more. meo-plasma-login-manager replaces plasma-login-manager; check before installing. Meo AI is only in the Meo repository for now.',
+  'i.yay.p':'Only want one piece of software? Install it on its own from the AUR with yay, no repository setup needed.','i.yay.n':'Also available: meoui-qml, meo-ai (or meo-ai-beta), meo-plasma-login-manager and more. meo-plasma-login-manager replaces plasma-login-manager; check before installing.',
   'ws.eyebrow':'More projects','ws.title':'Other things from the workshop.','ws.lead':'Besides MeoArch itself there are a few small public projects; school work and personal experiments will be collected here over time.',
   'ws.widgets':'A collection of custom KDE Plasma 6 widgets: clocks, system monitors, media tools and more. GPL-3.0.',
   'about.eyebrow':'About','about.title':'Why MeoArch.',
@@ -71,7 +71,7 @@ const en={
 };
 const translations={'zh-CN':zh,en};
 function getLang(){try{const s=localStorage.getItem('site-lang');if(translations[s])return s}catch(e){}return (navigator.language||'').startsWith('en')?'en':'zh-CN'}
-function apply(lang){const c=translations[lang]||zh;document.documentElement.lang=lang;document.querySelectorAll('[data-i18n]').forEach(el=>{const v=c[el.dataset.i18n];if(v!==undefined)el.innerHTML=v})}
+function apply(lang){const c=translations[lang]||zh;document.documentElement.lang=lang;document.querySelectorAll('[data-i18n]').forEach(el=>{const v=c[el.dataset.i18n];if(v!==undefined)el.innerHTML=v});window.dispatchEvent(new CustomEvent('meo:langchange',{detail:{lang}}))}
 toggle.addEventListener('click',()=>{const open=toggle.getAttribute('aria-expanded')==='true';toggle.setAttribute('aria-expanded',String(!open));nav.classList.toggle('is-open',!open)});
 nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{toggle.setAttribute('aria-expanded','false');nav.classList.remove('is-open')}));
 langSelect.value=getLang();langSelect.addEventListener('change',e=>{try{localStorage.setItem('site-lang',e.target.value)}catch(err){}apply(e.target.value)});

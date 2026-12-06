@@ -8,23 +8,23 @@ import html, pathlib
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 GH = "https://github.com/QwQdoge/"
 PROJECTS = [
-    # slug, name, badge key, description key, image (src, w, h) or None, install command or None, github repo
-    ("omnistore", "OmniStore", "badge.preview", "p.store", ("assets/img/omnistore.webp", 1280, 862), "yay -Syu omnistore-bin", "OmniStore"),
-    ("meo-settings", "Meo Settings", "badge.beta", "p.settings", ("assets/img/settings.webp", 1280, 820), "yay -Syu meo-settings", "MeoSettings"),
-    ("meoui", "MeoUI", "badge.beta", "p.ui", ("assets/img/meoui.webp", 1280, 800), "yay -Syu meoui-qml", "MeoUI"),
-    ("meo-login", "Meo Login", "badge.beta", "p.login", None, "yay -Syu meo-plasma-login-manager", "meo-login-manager"),
-    ("meokde", "MeoKDE", "badge.stable", "p.kde", ("assets/img/os-lock.webp", 1280, 720), "yay -Syu meo-desktop", "meo-kde"),
-    ("meo-repo", "Meo Repo", "badge.stable", "p.repo", None, None, "meo-repo"),
-    ("kde-widgets", "KDE Plasma 6 Widgets", None, "ws.widgets", None, None, "kde-plasma6-widgets"),
+    # slug, name, badge key, badge fallback, description key, desc fallback, image (src, w, h) or None, install command or None, github repo, back_href, docs_href
+    ("omnistore", "OmniStore", "badge.preview", "开发预览", "p.store", "应用商店：发现软件来源，管理软件的安装与更新；原生 Qt/QML + MeoUI 客户端，Python 后端。", ("assets/img/omnistore.webp", 1280, 862), "yay -Syu omnistore-bin", "OmniStore", "/#products", "/docs/guide/omnistore.html"),
+    ("meo-settings", "Meo Settings", "badge.beta", "Beta", "p.settings", "日常系统设置：基于 MeoUI，使用 KDE 和 Linux 已验证的系统组件，不取代 NetworkManager、BlueZ、PipeWire 等。", ("assets/img/settings.webp", 1280, 820), "yay -Syu meo-settings", "MeoSettings", "/#products", "/docs/guide/meo-settings.html"),
+    ("meoui", "MeoUI", "badge.beta", "Beta", "p.ui", "MeoArch 共用的 Qt Quick / QML Material Design 3 设计系统：主题、组件和模式，让各个应用保持一致。MIT 许可。", ("assets/img/meoui.webp", 1280, 800), "yay -Syu meoui-qml", "MeoUI", "/#products", "/docs/meoui/index.html"),
+    ("meo-login", "Meo Login", "badge.beta", "Beta", "p.login", "MeoArch 的登录与显示管理器：在 KDE Plasma Login Manager 6.8 之上只改外观，认证和会话逻辑保持上游。", None, "yay -Syu meo-plasma-login-manager", "meo-login-manager", "/#products", "/docs/guide/meo-login.html"),
+    ("meokde", "MeoKDE", "badge.stable", "Stable 通道", "p.kde", "MeoArch 的 KDE Plasma 6 原生集成：Shell、Plasmoid、主题、默认配置和 KDE/Qt 桥接，打包为 meo-desktop。", ("assets/img/os-lock.webp", 1280, 720), "yay -Syu meo-desktop", "meo-kde", "/#products", "/docs/guide/meo-desktop.html"),
+    ("meo-repo", "Meo Repo", "badge.stable", "Stable 通道", "p.repo", "已签名的 pacman 软件源和发布流程：配方、发布清单、校验工具，分 Stable 和 Beta 两个通道。", None, None, "meo-repo", "/#products", "/docs/guide/meo-repo.html"),
+    ("kde-widgets", "KDE Plasma 6 Widgets", None, "", "ws.widgets", "一组自制的 KDE Plasma 6 小部件：时钟、系统监视器、媒体工具等。GPL-3.0。", None, None, "kde-plasma6-widgets", "/#workshop", None),
 ]
-ZH = {"Back": "← 返回项目列表"}
 
-def page(slug, name, badge, desc, image, install, repo):
+def page(slug, name, badge, badge_zh, desc, desc_zh, image, install, repo, back_href, docs_href):
     esc = html.escape
     img = (f'<figure class="detail-shot"><img src="/{image[0]}" alt="{esc(name)}" width="{image[1]}" height="{image[2]}"></figure>'
            if image else '<div class="detail-art" aria-hidden="true"><img src="/assets/icons/Logo.svg" alt="" width="96" height="96"></div>')
-    code = (f'<code class="install">{esc(install)}</code><p class="detail-note" data-i18n="repo.need">（需要 Meo 软件源）</p>' if install else "")
-    badge_html = f'<span class="badge" data-i18n="{badge}"></span>' if badge else ""
+    code = (f'<code class="install">{esc(install)}</code>' if install else "")
+    badge_html = f'<span class="badge" data-i18n="{badge}">{esc(badge_zh)}</span>' if badge else ""
+    docs_btn = f'<a class="button secondary" href="{docs_href}" data-i18n="d.docs">查看文档</a>' if docs_href else ""
     return f'''<!doctype html>
 <html lang="zh-CN">
 <head>
@@ -51,13 +51,13 @@ def page(slug, name, badge, desc, image, install, repo):
   <main id="main">
     <section class="section detail"><div class="wrap detail-grid">
       <div class="detail-copy">
-        <p class="eyebrow"><a href="/#products" data-i18n="d.back">← 返回项目列表</a></p>
+        <p class="eyebrow"><a href="{back_href}" data-i18n="d.back">← 返回项目列表</a></p>
         {badge_html}
         <h1>{esc(name)}</h1>
-        <p class="lead" data-i18n="{desc}"></p>
+        <p class="lead" data-i18n="{desc}">{esc(desc_zh)}</p>
         <div class="actions">
           <a class="button primary" href="{GH}{repo}" target="_blank" rel="noreferrer" data-i18n="l.open">直接进入 ↗</a>
-          <a class="button secondary" href="/#products" data-i18n="d.back">← 返回项目列表</a>
+          {docs_btn}
         </div>
         {code}
       </div>
@@ -67,7 +67,7 @@ def page(slug, name, badge, desc, image, install, repo):
 
   <footer class="footer"><div class="wrap footer-content">
     <div><a class="brand" href="/"><img src="/assets/icons/Logo.svg" alt="" width="30" height="30"><span>MeoArch</span></a><p data-i18n="foot.tag">Calm by design. Built in the open.</p></div>
-    <nav aria-label="Footer"><a href="/os/">MeoArch OS</a><a href="/ai/">Meo AI</a><a href="/docs/" data-i18n="nav.docs">文档</a><a href="https://sourceforge.net/projects/meoarch/" target="_blank" rel="noreferrer">SourceForge</a><a href="https://github.com/QwQdoge" target="_blank" rel="noreferrer">GitHub</a></nav>
+    <nav aria-label="Footer"><a href="/os/">MeoArch OS</a><a href="/ai/">Meo AI</a><a href="/docs/" data-i18n="nav.docs">文档</a><a href="/docs/guide/legal.html" data-i18n="nav.legal">法律与隐私</a><a href="/vrc-m/">VRC Memories</a><a href="https://sourceforge.net/projects/meoarch/" target="_blank" rel="noreferrer">SourceForge</a><a href="https://github.com/QwQdoge" target="_blank" rel="noreferrer">GitHub</a></nav>
   </div></footer>
   <script src="/app.js"></script>
   <script src="/notice.js" defer></script>

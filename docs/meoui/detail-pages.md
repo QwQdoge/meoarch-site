@@ -1,7 +1,5 @@
 <!-- Generated from MeoUI/docs/design/DETAIL_PAGES.md. Edit the source, not this copy. -->
 
-> 📚 [MeoArch 主文档 / Master Doc](https://github.com/QwQdoge/MeoArch-os-workspace/blob/main/docs/MEOARCH_MASTER.md)：全部仓库地图、操作手册、Cloudflare 清单、全部文档链接。<!-- meoarch-master -->
-
 # Detail Pages
 
 A detail page shows one object in full: an app, a package, a device, a

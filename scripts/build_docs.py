@@ -107,28 +107,69 @@ def rewrite_links(md, current, ext, by_source=BY_SOURCE, repo=REPO):
 
 
 def inline(text):
-    parts = re.split(r"(`[^`]+`)", text)
-    out = []
-    for part in parts:
-        if part.startswith("`") and part.endswith("`") and len(part) > 1:
-            out.append(f"<code>{html.escape(part[1:-1])}</code>")
-            continue
-        s = html.escape(part, quote=False)
-        s = re.sub(r"\[([^\]]+)\]\(([^)\s]+)\)", lambda m: f'<a href="{html.escape(m.group(2))}">{m.group(1)}</a>', s)
-        s = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", s)
-        s = re.sub(r"(?<![\w*])_(.+?)_(?![\w*])", r"<em>\1</em>", s)
-        s = re.sub(r"(?<![\w*])\*(?!\s)(.+?)\*(?![\w*])", r"<em>\1</em>", s)
-        out.append(s)
-    return "".join(out)
+    tokens = []
+    def stash(m):
+        tokens.append(f"<code>{html.escape(m.group(1))}</code>")
+        return f"\x00CODE{len(tokens) - 1}\x00"
+    s = re.sub(r"`([^`]+)`", stash, text)
+    s = html.escape(s, quote=False)
+    s = re.sub(r"\[([^\]]+)\]\(([^)\s]+)\)", lambda m: f'<a href="{html.escape(m.group(2))}">{m.group(1)}</a>', s)
+    s = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", s)
+    s = re.sub(r"(?<![\w*])_(.+?)_(?![\w*])", r"<em>\1</em>", s)
+    s = re.sub(r"(?<![\w*])\*(?!\s)(.+?)\*(?![\w*])", r"<em>\1</em>", s)
+    return re.sub(r"\x00CODE(\d+)\x00", lambda m: tokens[int(m.group(1))], s)
 
 
-def slugify(text):
-    return re.sub(r"[^a-z0-9]+", "-", re.sub(r"`|\*", "", text).lower()).strip("-")
+def slugify(text, seen=None):
+    clean = re.sub(r"`|\*", "", text).strip().lower()
+    slug = re.sub(r"[^\w\u4e00-\u9fff-]+", "-", clean, flags=re.UNICODE).strip("-") or "section"
+    if seen is None:
+        return slug
+    base = slug
+    idx = 2
+    while slug in seen:
+        slug = f"{base}-{idx}"
+        idx += 1
+    seen.add(slug)
+    return slug
 
 
 def render(md):
-    """Small Markdown renderer for the subset the MeoUI docs use."""
-    lines, out, i, toc = md.splitlines(), [], 0, []
+    """Small Markdown renderer for the subset the MeoUI and MeoArch docs use."""
+    lines, out, i, toc, seen_slugs = md.splitlines(), [], 0, [], set()
+    def render_list(start_idx, base_indent):
+        tag = "ol" if re.match(r"\s*(\d+\.)", lines[start_idx]) else "ul"
+        items = []
+        idx = start_idx
+        while idx < len(lines):
+            m = re.match(r"(\s*)([-*]|\d+\.)\s+(.*)", lines[idx])
+            if not m:
+                if lines[idx].startswith("  ") and lines[idx].strip() and items:
+                    items[-1]["text"] += " " + lines[idx].strip()
+                    idx += 1
+                    continue
+                break
+            indent = len(m.group(1))
+            if indent < base_indent:
+                break
+            if indent > base_indent and items:
+                sub_html, idx = render_list(idx, indent)
+                items[-1]["children"].append(sub_html)
+                continue
+            item_tag = "ol" if m.group(2)[0].isdigit() else "ul"
+            if item_tag != tag and indent == base_indent:
+                break
+            items.append({"text": m.group(3), "children": []})
+            idx += 1
+        lis = []
+        for item in items:
+            box = re.match(r"\[( |x)\]\s+(.*)", item["text"])
+            sub = "".join(item["children"])
+            if box:
+                lis.append(f'<li class="check"><span aria-hidden="true">{"☑" if box.group(1) == "x" else "☐"}</span> {inline(box.group(2))}{sub}</li>')
+            else:
+                lis.append(f"<li>{inline(item['text'])}{sub}</li>")
+        return f"<{tag}>{''.join(lis)}</{tag}>", idx
     while i < len(lines):
         line = lines[i]
         if line.startswith("```"):
@@ -142,7 +183,7 @@ def render(md):
         m = re.match(r"(#{1,4})\s+(.*)", line)
         if m:
             level, text = len(m.group(1)), m.group(2)
-            anchor = slugify(text)
+            anchor = slugify(text, seen_slugs)
             if level == 2:
                 toc.append((anchor, text))
             out.append(f'<h{level} id="{anchor}">{inline(text)}</h{level}>')
@@ -171,24 +212,8 @@ def render(md):
             continue
         m = re.match(r"(\s*)([-*]|\d+\.)\s+(.*)", line)
         if m:
-            tag = "ol" if m.group(2)[0].isdigit() else "ul"
-            items = []
-            while i < len(lines):
-                m = re.match(r"(\s*)([-*]|\d+\.)\s+(.*)", lines[i])
-                if m:
-                    items.append(m.group(3)); i += 1
-                elif lines[i].startswith("  ") and lines[i].strip() and items:
-                    items[-1] += " " + lines[i].strip(); i += 1
-                else:
-                    break
-            lis = []
-            for item in items:
-                box = re.match(r"\[( |x)\]\s+(.*)", item)
-                if box:
-                    lis.append(f'<li class="check"><span aria-hidden="true">{"☑" if box.group(1) == "x" else "☐"}</span> {inline(box.group(2))}</li>')
-                else:
-                    lis.append(f"<li>{inline(item)}</li>")
-            out.append(f"<{tag}>{''.join(lis)}</{tag}>")
+            list_html, i = render_list(i, len(m.group(1)))
+            out.append(list_html)
             continue
         if not line.strip():
             i += 1
@@ -213,10 +238,9 @@ HEADER = '''  <a class="skip-link" href="#main" data-i18n="ui.skip">跳到主要
   </header>'''
 FOOTER = '''  <footer class="footer"><div class="wrap footer-content">
     <div><a class="brand" href="/"><img src="/assets/icons/Logo.svg" alt="" width="30" height="30"><span>MeoArch</span></a><p data-i18n="foot.tag">Calm by design. Built in the open.</p></div>
-    <nav aria-label="Footer"><a href="/os/">MeoArch OS</a><a href="/ai/">Meo AI</a><a href="/docs/" data-i18n="nav.docs">文档</a><a href="https://sourceforge.net/projects/meoarch/" target="_blank" rel="noreferrer">SourceForge</a><a href="https://github.com/QwQdoge" target="_blank" rel="noreferrer">GitHub</a></nav>
+    <nav aria-label="Footer"><a href="/os/">MeoArch OS</a><a href="/ai/">Meo AI</a><a href="/docs/" data-i18n="nav.docs">文档</a><a href="/docs/guide/legal.html" data-i18n="nav.legal">法律与隐私</a><a href="/vrc-m/">VRC Memories</a><a href="https://sourceforge.net/projects/meoarch/" target="_blank" rel="noreferrer">SourceForge</a><a href="https://github.com/QwQdoge" target="_blank" rel="noreferrer">GitHub</a></nav>
   </div></footer>
   <script src="/app.js"></script>
-  <script src="/docs-live.js" defer></script>
   <script src="/notice.js" defer></script>'''
 
 
@@ -275,7 +299,7 @@ def doc_nav(group, active):
                 f'<li><a href="/docs/{key}/{slug}.html"{current if (key == group and slug == active) else ""}>{html.escape(title)}</a></li>'
                 for slug, _, title, _ in items_docs)
             nav += f'<p class="eyebrow">{section or title_g}</p><ul>{items}</ul>'
-    return f'<nav class="doc-nav" aria-label="Docs">{nav}</nav>'
+    return f'<aside class="doc-sidebar"><button class="doc-nav-toggle" type="button" aria-expanded="false" aria-controls="doc-nav" onclick="var n=document.getElementById(\'doc-nav\');var o=n.classList.toggle(\'is-open\');this.setAttribute(\'aria-expanded\',String(o))"><span>文档目录 / Docs</span><span aria-hidden="true">▾</span></button><nav id="doc-nav" class="doc-nav" aria-label="Docs">{nav}</nav></aside>'
 
 
 def main():
@@ -287,10 +311,11 @@ def main():
         out_dir.mkdir(parents=True, exist_ok=True)
         for slug, src, title, summary in docs:
             md = (root / src).read_text(encoding="utf-8")
+            md = re.sub(r"^>[^\n]*<!--\s*meoarch-master\s*-->\s*\n+", "", md, flags=re.M)
             check_public(md, f"{label}{src}")
             live = key == "guide"
             if live:
-                # Our own pages are served live from content/ (see docs-live.js and _redirects): no generated copy.
+                # Our own pages are served from content/ via _redirects for .md, and pre-rendered to HTML here.
                 (out_dir / f"{slug}.md").unlink(missing_ok=True)
             else:
                 note = f"<!-- Generated from {label}{src}. Edit the source, not this copy. -->\n\n"
@@ -302,12 +327,13 @@ def main():
                 body_html = body_html.replace("</h1>", "</h1>\n" + toc_html, 1)
                 toc_html = ""
             agent = slug == "for-agents"
-            banner = (f'<p class="doc-banner"><span data-i18n="docs.{"agentpage" if agent else "source"}"></span> '
+            banner_key = "docs.guideSource" if live else ("docs.agentpage" if agent else "docs.source")
+            banner = (f'<p class="doc-banner"><span data-i18n="{banner_key}"></span> '
                       f'<a href="{repo_base}{src}" target="_blank" rel="noreferrer">{label}{src} ↗</a> · '
                       f'<a href="/docs/{key}/{slug}.md" data-i18n="docs.markdown">Markdown</a></p>')
             body = f'''    <div class="wrap doc-layout">
       {doc_nav(key, slug)}
-      <article class="doc"{f' data-live-src="/content/{src}"' if live else ""}>
+      <article class="doc">
         {banner}
         {toc_html}
 {body_html}
@@ -330,11 +356,11 @@ def main():
       <div class="heading">
         <p class="eyebrow" data-i18n="docs.eyebrow">文档</p>
         <h1 data-i18n="docs.title">规范与文档。</h1>
-        <p data-i18n="docs.lead"></p>
+        <p data-i18n="docs.lead">MeoArch 全系列产品指南、安装与账户 API 文档，以及 MeoUI Qt Quick / QML 设计规范。</p>
       </div>
       <div class="doc-audience">
-        <div><h2 class="h3" data-i18n="docs.human.t">给人看</h2><p data-i18n="docs.human.p"></p></div>
-        <div><h2 class="h3" data-i18n="docs.agent.t">给 AI Agent</h2><p data-i18n="docs.agent.p"></p><code class="install">{SITE}/llms.txt</code></div>
+        <div><h2 class="h3" data-i18n="docs.human.t">给人看</h2><p data-i18n="docs.human.p">按主题阅读下面的使用指南与设计规范。每页顶部都链接到对应仓库的原文件。</p></div>
+        <div><h2 class="h3" data-i18n="docs.agent.t">给 AI Agent</h2><p data-i18n="docs.agent.p">Agent 请读取 llms.txt 和每页的 Markdown 版本。“Rules for Coding Agents”把同样的规则写成决策表和检查清单，便于直接执行。</p><code class="install">{SITE}/llms.txt</code></div>
       </div>
       {groups_html}
     </div></section>'''

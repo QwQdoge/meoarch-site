@@ -38,7 +38,7 @@ Meo 自己的软件从 `packages.meoarch.org` 的 `[meo]`（Stable）或 `[meo-b
 yay -Syu meo-desktop       # Meo Desktop
 yay -Syu meo-settings      # Meo Settings
 yay -Syu omnistore-bin     # OmniStore
-yay -Syu meo-ai-beta       # Meo AI（Beta 通道）
+yay -Syu meo-ai            # Meo AI（AUR 稳定版；测试版为 meo-ai-beta）
 ```
 
 ## 更新与卸载

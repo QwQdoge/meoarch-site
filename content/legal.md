@@ -25,9 +25,11 @@ MeoArch 各站点和应用的政策与许可证集中在这一页。本页链接
 | Meo AI | GPL-3.0 或更高版本（派生自 Newelle，保留其来源与许可证） | [QwQdoge/meo-ai](https://github.com/QwQdoge/meo-ai) |
 | MeoUI（设计系统） | MIT | [QwQdoge/MeoUI](https://github.com/QwQdoge/MeoUI) |
 | OmniStore | GPL-3.0 | [QwQdoge/OmniStore](https://github.com/QwQdoge/OmniStore) |
-| Meo Settings | GPL-3.0 | [QwQdoge/MeoSettings](https://github.com/QwQdoge/MeoSettings) |
-| MeoKDE | GPL-3.0 | [QwQdoge/meo-kde](https://github.com/QwQdoge/meo-kde) |
-| Meo Login | GPL-3.0 | [QwQdoge/meo-login-manager](https://github.com/QwQdoge/meo-login-manager) |
+| Meo Settings | GPL-3.0-or-later | [QwQdoge/MeoSettings](https://github.com/QwQdoge/MeoSettings) |
+| MeoKDE | GPL-3.0-or-later（及随附组件许可证） | [QwQdoge/meo-kde](https://github.com/QwQdoge/meo-kde) |
+| Meo Login | GPL-2.0-or-later | [QwQdoge/meo-login-manager](https://github.com/QwQdoge/meo-login-manager) |
+| MeoArch OS / 安装器 / 修复 | MIT / GPL-3.0-or-later | [QwQdoge/MeoArch-os-workspace](https://github.com/QwQdoge/MeoArch-os-workspace) |
+| Meo Account | GPL-3.0-or-later | — |
 | Meo 软件源 | MIT | [QwQdoge/meo-repo](https://github.com/QwQdoge/meo-repo) |
 | 字体 Comfortaa、Roboto Flex | SIL Open Font License 1.1 | 随各应用一并发布 |
 
@@ -64,9 +66,11 @@ Each component is released under its own license; the full terms are in the LICE
 | Meo AI | GPL-3.0 or later (a fork of Newelle; its provenance and license are preserved) | [QwQdoge/meo-ai](https://github.com/QwQdoge/meo-ai) |
 | MeoUI (design system) | MIT | [QwQdoge/MeoUI](https://github.com/QwQdoge/MeoUI) |
 | OmniStore | GPL-3.0 | [QwQdoge/OmniStore](https://github.com/QwQdoge/OmniStore) |
-| Meo Settings | GPL-3.0 | [QwQdoge/MeoSettings](https://github.com/QwQdoge/MeoSettings) |
-| MeoKDE | GPL-3.0 | [QwQdoge/meo-kde](https://github.com/QwQdoge/meo-kde) |
-| Meo Login | GPL-3.0 | [QwQdoge/meo-login-manager](https://github.com/QwQdoge/meo-login-manager) |
+| Meo Settings | GPL-3.0-or-later | [QwQdoge/MeoSettings](https://github.com/QwQdoge/MeoSettings) |
+| MeoKDE | GPL-3.0-or-later (and bundled component licenses) | [QwQdoge/meo-kde](https://github.com/QwQdoge/meo-kde) |
+| Meo Login | GPL-2.0-or-later | [QwQdoge/meo-login-manager](https://github.com/QwQdoge/meo-login-manager) |
+| MeoArch OS / Installer / Repair | MIT / GPL-3.0-or-later | [QwQdoge/MeoArch-os-workspace](https://github.com/QwQdoge/MeoArch-os-workspace) |
+| Meo Account | GPL-3.0-or-later | — |
 | Meo repository | MIT | [QwQdoge/meo-repo](https://github.com/QwQdoge/meo-repo) |
 | Fonts Comfortaa and Roboto Flex | SIL Open Font License 1.1 | Distributed with each app |
 

@@ -11,7 +11,8 @@ Meo AI 是 MeoArch 的助手：日常对话、本机或远程的 Agent 工作，
 | Windows 10/11 (x64) | `…-windows-x64-setup.exe` | 安装包，可从发布页自动更新 |
 | Windows 10/11 (x64) | `…-windows-x64-portable.zip` | 解压后运行 `meo-ai-desktop.exe`，免安装、不自动更新 |
 | Android 9+ | `…-android.apk` | 测试构建，使用调试密钥签名 |
-| Arch Linux | `yay -Syu meo-ai-beta` | 签名的 Meo 软件源的 Beta 通道 |
+| Arch Linux（Meo 软件源） | `sudo pacman -Syu meo-ai` | 签名的 Meo 软件源 |
+| Arch Linux（AUR） | `yay -Syu meo-ai` / `yay -Syu meo-ai-beta` | AUR 稳定版 / Beta 版 |
 | 网页 | `chat.meoarch.org` | 在浏览器里使用 |
 
 发布页的文件附有 `SHA256SUMS.txt`，下载后请核对。
@@ -95,15 +96,8 @@ Meo AI 以本地优先，但“本地优先”不等于不联网：
 
 ## 排错
 
-出现“AgentService not connected”时：
-
-```bash
-python3 -m meo.runtime.main --self-check
-systemctl --user status meo-agent-service.service
-journalctl --user -u meo-agent-service.service -b
-```
-
-原生应用只接受本机回环地址的 AgentService。
+- **无法连接模型或账号**：请先在 [Meo Account](https://account.meoarch.org/) 确认已登录并配置模型提供商，或在 [服务状态](https://meoarch.org/health) 检查 `Meo API` / `Meo Account` 是否正常。
+- **桌面端登录回调失败**：关闭其他正在等待登录回调的 Meo AI 窗口后重试。
 
 ## 开发者
 

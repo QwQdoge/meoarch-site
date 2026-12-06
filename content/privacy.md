@@ -92,7 +92,7 @@ Meo 不面向 13 岁以下的儿童，亦不会有意收集其个人信息。所
 
 # Privacy Policy (English)
 
-Last updated: 2026-11-13.
+Last updated: 2026-11-20.
 
 This policy applies to **Meo Account** (account.meoarch.org) and **Meo AI** (web, desktop and Android clients). Both use one account and one set of data and are therefore governed by one policy. Meo is in public development and is offered as a beta.
 

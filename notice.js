@@ -6,8 +6,8 @@
   const SRC = 'https://meoarch.org/notice.json';
   const KEY = 'meo_notice_seen';
   const host = location.hostname;
-  const zh = String(document.documentElement.lang || navigator.language || '').toLowerCase().startsWith('zh');
-  const pick = (v) => (v && typeof v === 'object' ? (zh ? v.zh : v.en) || v.en || v.zh || '' : String(v || ''));
+  const isZh = () => String(document.documentElement.lang || navigator.language || '').toLowerCase().startsWith('zh');
+  const pick = (v) => (v && typeof v === 'object' ? (isZh() ? v.zh : v.en) || v.en || v.zh || '' : String(v || ''));
 
   const seen = () => {
     let raw = '';
@@ -47,15 +47,23 @@
       button{all:unset;cursor:pointer;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;color:inherit;opacity:.7;font-size:15px}
       button:hover{opacity:1;background:rgb(120 90 200 / .14)}button:focus-visible,a:focus-visible{outline:2px solid #7451c7;outline-offset:2px}
       @media (prefers-color-scheme:dark){.bar{color:#ece8f8;background:#2a2540;border-color:#40395c}a{color:#b9a5ff}}
-      @media (max-width:700px){.bar{left:12px;right:12px;bottom:auto;top:12px;max-width:none}}
+      @media (max-width:700px){.bar{left:12px;right:12px;bottom:12px;max-width:none}}
       @media (prefers-reduced-motion:reduce){.bar{transition:none}}
     </style>
-    <div class="bar"><span></span>${href ? '<a target="_blank" rel="noopener"></a>' : ''}<button type="button" aria-label="${zh ? '关闭' : 'Close'}">✕</button></div>`;
+    <div class="bar"><span></span>${href ? '<a target="_blank" rel="noopener"></a>' : ''}<button type="button" aria-label="${isZh() ? '关闭' : 'Close'}">✕</button></div>`;
     const bar = shadow.querySelector('.bar');
-    shadow.querySelector('span').textContent = pick(n.text);
+    const span = shadow.querySelector('span');
     const a = shadow.querySelector('a');
-    if (a) { a.href = href; a.textContent = pick(n.label) || (zh ? '了解详情' : 'Details'); }
-    shadow.querySelector('button').addEventListener('click', () => {
+    const btn = shadow.querySelector('button');
+    const renderNotice = () => {
+      span.textContent = pick(n.text);
+      if (a) { a.href = href; a.textContent = pick(n.label) || (isZh() ? '了解详情' : 'Details'); }
+      btn.setAttribute('aria-label', isZh() ? '关闭' : 'Close');
+    };
+    renderNotice();
+    window.addEventListener('meo:langchange', renderNotice);
+    btn.addEventListener('click', () => {
+      window.removeEventListener('meo:langchange', renderNotice);
       remember([...new Set([...seen(), n.id])]);
       bar.classList.remove('in');
       setTimeout(() => root.remove(), 300);

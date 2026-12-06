@@ -20,7 +20,7 @@ Meo 的软件通过已签名的 pacman 仓库分发，有两个通道：
 | `meo-desktop` | Meo Desktop |
 | `meo-settings` | Meo Settings |
 | `omnistore-bin` | OmniStore |
-| `meo-ai-beta` | Meo AI（Beta 通道） |
+| `meo-ai` | Meo AI（AUR 测试版为 `meo-ai-beta`） |
 | `meo-plasma-login-manager` | Meo Login |
 | `meoui-qml` | MeoUI 的 QML 模块 |
 | `meo-account` | Meo Account |
@@ -32,7 +32,7 @@ Meo 的软件通过已签名的 pacman 仓库分发，有两个通道：
 - 软件源由 [meo-repo](https://github.com/QwQdoge/meo-repo) 管理：包的配方、有版本的发布清单、校验脚本和公开的密钥环输入。各组件的实现留在它自己的项目里，不放在这里。
 - 每个通道的组件版本由一份发布清单锁定，记录每个组件所属的仓库、不可变的发布标签、提交、包版本、来源地址和 SHA-256。
 - 发布受保护：签名和仓库发布发生在受保护的 GitHub 环境里，签名密钥不会经过本地工具。
-- 本地能构建或通过合同测试，不等于已经发布，也不等于能安装。例如 Beta 8 是一次稳定化发布：只接受兼容性、无障碍、失败状态、打包和验证方面的修复，无关的新功能延后。
+- 本地能构建或通过合同测试，不等于已经发布，也不等于能安装。
 
 ## 给打包者
 
